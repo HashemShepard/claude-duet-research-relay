@@ -10,9 +10,9 @@ Ask the hub to create a folder named `Duet briefs`, then `inbox` and `outbox` in
 
 - Tool: `create_file`
 - Parameters:
-  - `mimeType`: `application/vnd.google-apps.folder`
-  - `parentId`: the parent folder id (for `Duet briefs` itself, the Drive root or your chosen parent)
-  - file name: `Duet briefs`, then `inbox`, then `outbox`
+  - `title`: `Duet briefs`, then `inbox`, then `outbox`
+  - `contentMimeType`: `application/vnd.google-apps.folder`
+  - `parentId`: the parent folder id (leave it out for `Duet briefs` to create it in My Drive)
 
 The hub notes the three folder ids. You need the inbox id and the outbox id below.
 
@@ -37,6 +37,7 @@ Exact connector call:
 
 - Tool: `create_file`
 - Parameters:
+  - `title`: `<TICKET>.md`
   - `parentId`: `<INBOX_ID>`
   - `textContent`: the full brief text
   - `contentMimeType`: `text/markdown`
@@ -50,7 +51,8 @@ Find reports in the outbox:
 
 - Tool: `search_files`
 - Parameters:
-  - `parentId`: `<OUTBOX_ID>`
+  - `query`: `parentId = '<OUTBOX_ID>'`
+  - `orderBy`: `modifiedTime desc`
 
 Read a report:
 
