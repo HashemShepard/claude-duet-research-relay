@@ -1,0 +1,72 @@
+# Setup, step by step
+
+You need: Claude Code with the Google Drive connector enabled in the Claude app, and a Duet app signed in to the same Google account. A connector is a built-in link that lets an AI tool read and write Drive files.
+
+Examples below use placeholder ids. Replace them with your real ids. Do not publish your real ids.
+
+## 1. Create the folders (hub side)
+
+Ask the hub to create a folder named `Duet briefs`, then `inbox` and `outbox` inside it. Exact connector call for each folder:
+
+- Tool: `create_file`
+- Parameters:
+  - `mimeType`: `application/vnd.google-apps.folder`
+  - `parentId`: the parent folder id (for `Duet briefs` itself, the Drive root or your chosen parent)
+  - file name: `Duet briefs`, then `inbox`, then `outbox`
+
+The hub notes the three folder ids. You need the inbox id and the outbox id below.
+
+## 2. Create the routine (Duet side)
+
+1. Open Duet.
+2. Paste the message from [../templates/duet-setup-message.md](../templates/duet-setup-message.md).
+3. Fill in:
+   - `<INBOX_URL>` — link to your inbox folder.
+   - `<OUTBOX_URL>` — link to your outbox folder.
+   - `<END_DATE>` — the date the promotional credit ends.
+   - `<QUIET_HOURS>` — hours Duet should not run, for example overnight.
+4. Confirm Duet created the routine. If a step is unclear, check in your Duet app.
+
+The routine checks the inbox about hourly during your waking hours. It takes up to 4 new briefs per run. It does web research. It writes one report per brief to the outbox, with the same file name. A report's first line is `DONE`. Every claim has a source URL. Anything unconfirmed is marked `UNVERIFIED`. Briefs stay in the inbox. A brief is done when its report exists. The routine stops on `<END_DATE>`.
+
+## 3. Send a brief (hub side)
+
+Write a self-contained brief as a `.md` file. Self-contained means it explains everything Duet needs. Duet sees nothing else. Name it `<TICKET>.md`, for example `RESEARCH-001.md`.
+
+Exact connector call:
+
+- Tool: `create_file`
+- Parameters:
+  - `parentId`: `<INBOX_ID>`
+  - `textContent`: the full brief text
+  - `contentMimeType`: `text/markdown`
+  - `disableConversionToGoogleType`: `true`
+
+Keep briefs free of secrets, keys, personal data, and private file paths. One question set per brief.
+
+## 4. Read reports (hub side)
+
+Find reports in the outbox:
+
+- Tool: `search_files`
+- Parameters:
+  - `parentId`: `<OUTBOX_ID>`
+
+Read a report:
+
+- Tool: `read_file_content`
+- Parameters: the report's file id from the search above.
+
+A report is ready when a file with the same name as the brief is in the outbox and its first line is `DONE`.
+
+## 5. Check now, or wait
+
+Duet can tell you (or the Claude Code session) when reports are ready. To not wait for the next run, ask Duet to check the inbox now.
+
+## 6. Watch the credit
+
+Duet has a daily credit cap. Batch briefs. Stop sending once the day's credit is spent. Unsure how much is left? Check in your Duet app.
+
+## 7. Add hub rules
+
+Add [../templates/CLAUDE-rules-snippet.md](../templates/CLAUDE-rules-snippet.md) to your project rules file (`CLAUDE.md` in the project, or a global rules file). Fill in the folder ids, the naming rule, the daily cap note, and the end date.
