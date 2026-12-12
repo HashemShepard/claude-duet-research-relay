@@ -61,9 +61,23 @@ Read a report:
 
 A report is ready when a file with the same name as the brief is in the outbox and its first line is `DONE`.
 
-## 5. Check now, or wait
+## 5. How Duet tells the hub a report is ready
 
-Duet can tell you (or the Claude Code session) when reports are ready. To not wait for the next run, ask Duet to check the inbox now.
+Duet cannot message a Claude Code session: there is no API, webhook or shared chat between them. The Drive outbox is the only channel, so "notifying" works in one of three ways.
+
+**A. You relay it (what we used).** Duet's routine tells you in the Duet app when it has written reports, and names the files. You tell the Claude Code session "Duet is done, read the outbox". The session runs the search in step 4 and reads each report that starts with `DONE`. Waiting costs nothing, and it is the most reliable way.
+
+**B. The hub checks the outbox on its own.** Claude Code checks the outbox on a timer, for example `/loop 30m check the Duet outbox for new DONE reports and read them`. Each check is one cheap `search_files` call. Duet runs at most hourly, so checking more often than every 30 minutes wastes tokens. Stop the loop once every brief you sent has a report.
+
+**C. Status markers in the report.** However the hub hears about it, it trusts only the file:
+
+- a report with the same name as the brief means Duet has picked the brief up;
+- `DONE` on the first line means the report is finished;
+- `BLOCKED: <reason>` on the first line means Duet could not do it. The hub reads the reason and either rewrites the brief or drops it.
+
+Never take "Duet said it's done" as proof: check that the file exists and starts with `DONE`.
+
+To skip the wait for the next run, ask Duet to "check the inbox now". It runs the routine once, right away.
 
 ## 6. Watch the credit
 

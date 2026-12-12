@@ -78,7 +78,10 @@ Add the rules snippet to your project so the hub uses this method on its own: [t
 Wait. Duet takes up to 4 new briefs per run, about hourly during your waking hours. Send urgent work to a normal worker instead.
 
 **How to make it check now?**
-Ask Duet to check the inbox now, instead of waiting for the next scheduled run. You can also ask Duet to tell you when reports are ready.
+Ask Duet to check the inbox now, instead of waiting for the next scheduled run.
+
+**How does the hub know a report is ready?**
+Duet cannot message Claude Code. Either Duet tells you and you tell the hub, or the hub checks the outbox on a timer. Either way the file decides: a report counts only if it starts with `DONE`. See [docs/setup.md, step 5](docs/setup.md#5-how-duet-tells-the-hub-a-report-is-ready).
 
 **How to stop it?**
 Delete or pause the routine in Duet. The routine also stops on the end date you gave it. You can stop sending briefs at any time.
