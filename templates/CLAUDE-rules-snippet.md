@@ -21,6 +21,7 @@ How to send work:
 - Find reports with `search_files` using `parentId` set to `<OUTBOX_ID>`, then read them with `read_file_content`.
 - A brief is done when a report with the same name exists in the outbox and its first line is `DONE`.
 - Duet cannot message this session. When the user says Duet is done, or on a `/loop` of 30 minutes or more, search the outbox and read only reports that start with `DONE`. A report that starts with `BLOCKED:` means: rewrite the brief or drop it.
+- On-demand mode (no routine): after writing a brief, tell the user its file name so they can pass it to Duet.
 
 Daily cap:
 

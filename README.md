@@ -81,7 +81,7 @@ Wait. Duet takes up to 4 new briefs per run, about hourly during your waking hou
 Ask Duet to check the inbox now, instead of waiting for the next scheduled run.
 
 **How does the hub know a report is ready?**
-Duet cannot message Claude Code. Either Duet tells you and you tell the hub, or the hub checks the outbox on a timer. Either way the file decides: a report counts only if it starts with `DONE`. See [docs/setup.md, step 5](docs/setup.md#5-how-duet-tells-the-hub-a-report-is-ready).
+Duet cannot message Claude Code. Either Duet tells you and you tell the hub, or the hub checks the outbox on a timer. Either way the file decides: a report counts only if it starts with `DONE`. Prefer no routine at all? Use on-demand mode: you tell Duet when a brief is waiting. See [docs/setup.md, step 5](docs/setup.md#5-how-duet-tells-the-hub-a-report-is-ready).
 
 **How to stop it?**
 Delete or pause the routine in Duet. The routine also stops on the end date you gave it. You can stop sending briefs at any time.

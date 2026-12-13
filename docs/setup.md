@@ -79,6 +79,17 @@ Never take "Duet said it's done" as proof: check that the file exists and starts
 
 To skip the wait for the next run, ask Duet to "check the inbox now". It runs the routine once, right away.
 
+### On-demand mode (no routine)
+
+You can turn the hourly routine off and run Duet only when there is work. A routine that checks an empty inbox every hour still spends credit, so this saves it.
+
+1. The hub writes the brief to the inbox and tells you its file name.
+2. You tell Duet: "There's a new brief in the inbox: `<NAME>.md`. Research it and write the report to the outbox."
+3. Duet writes the report and tells you it is done.
+4. You tell the hub "Duet is done", and it reads the outbox (option A above).
+
+The file rules stay the same: a report counts only if it starts with `DONE`. To switch the routine off, tell Duet "turn off the Duet briefs watch routine".
+
 ## 6. Watch the credit
 
 Duet has a daily credit cap. Batch briefs. Stop sending once the day's credit is spent. Unsure how much is left? Check in your Duet app.
